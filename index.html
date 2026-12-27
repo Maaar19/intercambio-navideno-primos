@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d32">
+  <title>Intercambio Navideño de los Primos</title>
+  <style>
+    :root {
+      --pine: #173d32; --pine2: #245343; --cream: #fff8ec;
+      --red: #a8323b; --gold: #e7bd72; --ink: #26352d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(231,189,114,.15) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 22%, rgba(255,255,255,.15) 0 2px, transparent 3px),
+        linear-gradient(145deg, #102c25, var(--pine) 48%, #0d2923);
+      background-size: 90px 90px, 130px 130px, auto;
+      display: flex; justify-content: center; padding: 28px 16px 40px;
+    }
+    .wrap { width: min(100%, 720px); }
+    .lights { display:flex; justify-content:center; gap:18px; margin: 0 auto 18px; }
+    .bulb { width:10px; height:14px; border-radius: 50% 50% 45% 45%; background:#f6d98e; box-shadow:0 0 13px #f6d98e; animation: glow 1.8s infinite alternate; }
+    .bulb:nth-child(2n) { background:#d96b6d; box-shadow:0 0 13px #d96b6d; animation-delay:.4s; }
+    .bulb:nth-child(3n) { background:#a9c89b; box-shadow:0 0 13px #a9c89b; animation-delay:.8s; }
+    @keyframes glow { from {opacity:.55;} to {opacity:1; transform:scale(1.13);} }
+    header { text-align:center; padding: 10px 10px 22px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font: 11px Arial,sans-serif; }
+    h1 { font-size:clamp(2.1rem, 7vw, 3.6rem); line-height:1.02; margin:14px 0 10px; font-weight:normal; }
+    h1 span { color:var(--gold); font-style:italic; }
+    .intro { color:#e7e7d9; font: 15px/1.6 Arial,sans-serif; max-width:510px; margin:0 auto; }
+    .panel {
+      background:var(--cream); color:var(--ink); border-radius:24px;
+      padding:clamp(22px,5vw,38px); box-shadow:0 18px 55px rgba(0,0,0,.28);
+      border:1px solid rgba(231,189,114,.65); text-align:center;
+    }
+    .ornament { color:var(--red); font-size:24px; letter-spacing:.35em; }
+    h2 { font-size:1.55rem; margin:12px 0 8px; color:var(--pine); font-weight:normal; }
+    .sub { font:14px/1.55 Arial,sans-serif; color:#59645c; margin:0 auto 22px; max-width:470px; }
+    label { display:block; text-align:left; max-width:440px; margin:0 auto 8px; font: bold 12px Arial,sans-serif; color:#435348; letter-spacing:.04em; }
+    select {
+      display:block; width:100%; max-width:440px; margin:0 auto; padding:15px 14px;
+      border:1px solid #c9cbbd; border-radius:12px; background:white; color:#26352d;
+      font:16px Arial,sans-serif; outline-color:var(--gold);
+    }
+    button {
+      border:0; border-radius:999px; padding:14px 25px; margin-top:16px;
+      background:var(--red); color:white; font:bold 14px Arial,sans-serif;
+      cursor:pointer; box-shadow:0 5px 0 #77252c; transition:transform .15s, box-shadow .15s;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 7px 0 #77252c; }
+    button:active { transform:translateY(2px); box-shadow:0 3px 0 #77252c; }
+    button:focus-visible, select:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .gift-area { display:none; margin:24px auto 0; }
+    .gift-area.show { display:block; }
+    .gift { font-size:88px; line-height:1.2; filter:drop-shadow(0 7px 5px rgba(0,0,0,.13)); }
+    .gift.open { animation: pop .55s ease; }
+    @keyframes pop { 0% {transform:scale(.65) rotate(-8deg);} 65% {transform:scale(1.13) rotate(5deg);} 100% {transform:scale(1) rotate(0);} }
+    .result { display:none; background:#f3ead9; border:1px dashed #c69b56; border-radius:16px; padding:18px 14px; margin:18px auto 0; max-width:440px; }
+    .result.show { display:block; }
+    .result small { display:block; color:#687365; font:11px Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    .recipient { display:block; color:var(--red); font-size:clamp(1.8rem,7vw,2.5rem); margin:8px 0 2px; }
+    .secret { font:13px/1.55 Arial,sans-serif; color:#566258; margin:14px auto 0; max-width:430px; }
+    .rules { margin:22px 0 0; padding:18px 20px; border-radius:16px; background:rgba(255,255,255,.08); border:1px solid rgba(231,189,114,.3); }
+    .rules h3 { color:var(--gold); font-size:1.1rem; font-weight:normal; margin:0 0 10px; }
+    .rules p { font:13px/1.65 Arial,sans-serif; color:#e8eee6; margin:7px 0; }
+    .footer { text-align:center; color:#d4ddcf; font:12px Arial,sans-serif; margin:22px 0 0; }
+    .hidden { display:none !important; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="lights" aria-hidden="true">
+      <i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i><i class="bulb"></i>
+    </div>
+    <header>
+      <div class="eyebrow">Una tradición entre primos</div>
+      <h1>Intercambio <span>Navideño</span></h1>
+      <p class="intro">La magia de la Navidad se comparte en familia. Elige tu nombre, abre tu regalo y descubre a quién sorprenderás este año. ✨</p>
+    </header>
+
+    <section class="panel" aria-labelledby="titulo-panel">
+      <div class="ornament" aria-hidden="true">✦ ❄ ✦</div>
+      <h2 id="titulo-panel">¿Quién eres?</h2>
+      <p class="sub">Busca tu nombre en la lista. Asegúrate de que nadie esté mirando antes de descubrir tu sorpresa.</p>
+
+      <div id="selection">
+        <label for="person">Selecciona tu nombre</label>
+        <select id="person">
+          <option value="">— Elige tu nombre —</option>
+        </select>
+        <button id="showGift" type="button">Preparar mi regalo 🎁</button>
+      </div>
+
+      <div id="giftArea" class="gift-area">
+        <div class="gift" id="giftIcon" aria-hidden="true">🎁</div>
+        <p id="giftPrompt" class="sub">Tu sorpresa está lista…</p>
+        <button id="openGift" type="button">Abrir mi regalo</button>
+        <div class="result" id="result" aria-live="polite">
+          <small>Este año te toca regalarle a</small>
+          <strong class="recipient" id="recipient"></strong>
+          <p class="secret">¡Ahora guarda el secreto! No compartas tu resultado ni revises el de alguien más. 🤫</p>
+        </div>
+        <button id="back" type="button" class="hidden">Volver al inicio</button>
+      </div>
+    </section>
+
+    <section class="rules">
+      <h3>🎄 Reglas de nuestro intercambio</h3>
+      <p>🎒 <strong>El regalo:</strong> este año intercambiaremos bolsas y mochilas que podamos usar en nuestro día a día.</p>
+      <p>🤫 <strong>El secreto:</strong> no revises el nombre de alguien más. Cada quien debe descubrir únicamente su propio regalo para conservar la magia del intercambio sorpresa.</p>
+      <p>💝 <strong>La intención:</strong> piensa en algo bonito, útil y elegido con cariño para la persona que te tocó.</p>
+      <p>✨ <strong>¡Lo más importante!</strong> Disfrutemos la sorpresa y hagamos de esta Navidad un recuerdo especial en familia.</p>
+    </section>
+    <p class="footer">Hecho con cariño para los primos · ¡Feliz Navidad! ❤️</p>
+  </main>
+
+  <script>
+    // Sorteo preparado para esta familia. Cada persona aparece una sola vez como destinataria.
+    const assignments = {"Mariana":"Jacob","Abel":"Pedro Alva","Migue":"Benjamín","Rafa":"Lore","Pedrin":"Iván","Emiliano":"Marcos","Andy":"Vicki","Pame":"Isaac","Luz":"Moni","Moni":"Pedrin","Lore":"Karol","Vicki":"Luz","Isaac":"Pame","Iván":"Andy","Marcos":"Abel","Jacob":"Mariana","Karol":"Rafa","Pedro Alva":"Emiliano","Benjamín":"Migue"};
+    const people = ["Moni", "Lore", "Vicki", "Isaac", "Iván", "Marcos", "Jacob", "Karol", "Pedro Alva", "Benjamín", "Mariana", "Abel", "Migue", "Rafa", "Pedrin", "Emiliano", "Andy", "Pame", "Luz"];
+
+    const select = document.getElementById('person');
+    const selection = document.getElementById('selection');
+    const giftArea = document.getElementById('giftArea');
+    const giftIcon = document.getElementById('giftIcon');
+    const giftPrompt = document.getElementById('giftPrompt');
+    const result = document.getElementById('result');
+    const recipient = document.getElementById('recipient');
+    const openGift = document.getElementById('openGift');
+    const back = document.getElementById('back');
+
+    people.slice().sort((a,b) => a.localeCompare(b, 'es')).forEach(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+
+    document.getElementById('showGift').addEventListener('click', () => {
+      if (!select.value) {
+        alert('Primero selecciona tu nombre. 🎄');
+        return;
+      }
+      selection.classList.add('hidden');
+      giftArea.classList.add('show');
+      giftPrompt.textContent = `¡Hola, ${select.value}! Tu sorpresa está lista…`;
+    });
+
+    openGift.addEventListener('click', () => {
+      const name = select.value;
+      if (!name || !assignments[name]) return;
+      recipient.textContent = assignments[name];
+      result.classList.add('show');
+      giftIcon.classList.add('open');
+      giftIcon.textContent = '🎉';
+      giftPrompt.textContent = '¡Ya descubriste tu sorpresa!';
+      openGift.classList.add('hidden');
+      back.classList.remove('hidden');
+    });
+
+    back.addEventListener('click', () => {
+      // Solo reinicia la pantalla; no cambia el sorteo.
+      select.value = '';
+      selection.classList.remove('hidden');
+      giftArea.classList.remove('show');
+      result.classList.remove('show');
+      giftIcon.classList.remove('open');
+      giftIcon.textContent = '🎁';
+      giftPrompt.textContent = 'Tu sorpresa está lista…';
+      openGift.classList.remove('hidden');
+      back.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
